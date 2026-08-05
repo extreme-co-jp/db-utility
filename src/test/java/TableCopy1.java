@@ -1,3 +1,4 @@
+import java.nio.file.*;
 import java.sql.*;
 import java.util.*;
 import org.apache.logging.log4j.*;
@@ -21,6 +22,11 @@ public class TableCopy1 {
     // Wrapping log4j
     BsLogger logger = new BsLoggerLog4j(l4jLogger);
 
+    // Create temporary directory.
+    Path userHomePath = Paths.get(System.getProperty("user.home"));
+    Path destDirPath = Files.createTempDirectory(userHomePath, "db-utility-");
+    logger.info("destDirPath="+destDirPath);
+
     // Copy source : H2 Database Engine
     String url1 = "jdbc:h2:file:./db/h2/sakila;IFEXISTS=TRUE";
     String user1 = "admin";
@@ -28,18 +34,29 @@ public class TableCopy1 {
     Class.forName("org.h2.Driver");
 
     // Copy destination : HSQLDB
-    String url2 = "jdbc:hsqldb:file:./db/hsqldb/sakila;";
+    String url2 = "jdbc:hsqldb:file:" + destDirPath + "/hsqldb/sakila;";
     String user2 = "admin";
     String password2 = "AdminPw";
     Class.forName("org.hsqldb.jdbcDriver");
 
+    // Create condition
+    XdtsProcessCondition processCondition = new XdtsProcessCondition();
+    processCondition.commitMode = CommitMode.AUTO;
+    processCondition.recreateTable = true;
+    processCondition.truncateTable = true;
+    processCondition.copyRow = true;
+    processCondition.ignoreException = false;
+    processCondition.errorFilePath = destDirPath + "/log/error.log";
+    processCondition.schemaObjectList = new ArrayList<>();
+
+    // Open connection and execute table copy.
     try (Connection conn1 = DriverManager.getConnection(url1, user1, password1);
         Connection conn2 = DriverManager.getConnection(url2, user2, password2)) {
 
       SqlConnection sqlConn1 = SqlUtil.createWrappedConnection(conn1);
       SqlConnection sqlConn2 = SqlUtil.createWrappedConnection(conn2);
 
-      copyRow(sqlConn1, sqlConn2, logger);
+      copyRow(sqlConn1, sqlConn2, processCondition, logger);
 
       sqlConn2.commit();
       logger.info("It is completed.");
@@ -50,16 +67,7 @@ public class TableCopy1 {
 
 
   /** copyRow */
-  public static void copyRow(SqlConnection sqlConn1, SqlConnection sqlConn2, BsLogger logger) throws Exception {
-    XdtsProcessCondition processCondition = new XdtsProcessCondition();
-    processCondition.commitMode = CommitMode.AUTO;
-    processCondition.recreateTable = true;
-    processCondition.truncateTable = true;
-    processCondition.copyRow = true;
-    processCondition.ignoreException = false;
-    processCondition.errorFilePath = "./log/error.log";
-    processCondition.schemaObjectList = new ArrayList<>();
-
+  public static void copyRow(SqlConnection sqlConn1, SqlConnection sqlConn2, XdtsProcessCondition processCondition, BsLogger logger) throws Exception {
     SqlContext sqlContext = sqlConn1.getSqlContext();
     List<String> tableNameList = sqlContext.getTableNameList(sqlConn1);
     logger.info("Number of tables="+tableNameList.size());

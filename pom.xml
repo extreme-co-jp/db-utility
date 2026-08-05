@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>jp.co.extreme</groupId>
   <artifactId>db-utility-examples</artifactId>
-  <version>0.9.7</version>
+  <version>0.9.8</version>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -73,33 +73,33 @@
     <dependency>
       <groupId>jp.co.extreme</groupId>
       <artifactId>extreme-base</artifactId>
-      <version>0.8.4</version>
+      <version>0.8.5</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/lib/extreme-base-0.8.4.jar</systemPath>
+      <systemPath>${project.basedir}/lib/extreme-base-0.8.5.jar</systemPath>
     </dependency>
 
    <dependency>
       <groupId>jp.co.extreme</groupId>
       <artifactId>extreme-sql</artifactId>
-      <version>0.8.4</version>
+      <version>0.8.5</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/lib/extreme-sql-0.8.4.jar</systemPath>
+      <systemPath>${project.basedir}/lib/extreme-sql-0.8.5.jar</systemPath>
     </dependency>
 
     <dependency>
       <groupId>jp.co.extreme</groupId>
       <artifactId>extreme-html</artifactId>
-      <version>0.8.4</version>
+      <version>0.8.5</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/lib/extreme-html-0.8.4.jar</systemPath>
+      <systemPath>${project.basedir}/lib/extreme-html-0.8.5.jar</systemPath>
     </dependency>
 
     <dependency>
       <groupId>jp.co.extreme</groupId>
       <artifactId>db-utility</artifactId>
-      <version>0.9.7</version>
+      <version>0.9.8</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/lib/db-utility-0.9.7.jar</systemPath>
+      <systemPath>${project.basedir}/lib/db-utility-0.9.8.jar</systemPath>
     </dependency>
 
   </dependencies>
